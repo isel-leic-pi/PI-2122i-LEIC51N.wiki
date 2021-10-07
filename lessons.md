@@ -63,10 +63,18 @@
 * Primitive Types: `Undefined`, `Null`, `Boolean`, `Number`, `String`.
 * operator `typeof`
 ***
-* Function definition
+* Function definition, e.g. `const square = function(x) { return x * x }`
 * local scope `<versus>` global scope
 * _nested scope_
-* Functions as values
-* Declaration notation
-* Arrow functions -- aka _lambdas_
-* Closures
+* Functions as values ([First-class function](https://en.wikipedia.org/wiki/First-class_function))
+* Declaration notation, e.g. `function square(x) { return x * x }`
+* Arrow functions -- aka _lambdas_, e.g. `const square = x => x * x`
+* **Closures** -- A function that references _bindings_ from _local scopes_ around it
+```js
+function multiplier(factor) {
+    return number => number * factor // factor is a binding from the multiplier call
+}
+```
+***
+* SLIDES: [pi-week02.pdf](slides/pi-week02.pdf)
+* [Homework 3](homework#homework-03)
