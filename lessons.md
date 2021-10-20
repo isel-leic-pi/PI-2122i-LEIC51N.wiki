@@ -165,5 +165,9 @@ produces `[5, 4, 3, 2]`.
 * `{}` - instance with a prototype of `Object`
 * `Object.create(studentPrototype)` - instance with given prototype
 * Prototype shared across instances with that prototype.
+* Constructor
+* Accessing prototype from constructor function.
+* e.g. adding a method to Array prototype.
 ***
 * SLIDES: [pi-week03.pdf](slides/pi-week03.pdf)
+
