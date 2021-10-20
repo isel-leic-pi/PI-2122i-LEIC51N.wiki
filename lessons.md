@@ -5,8 +5,10 @@
 * _11-10-2021_ - [Lesson 04 - Arrays and Objects - Chapter 4](#aula-04)
 * _11-10-2021_ - [Lesson 05 - Exercises](#aula-05)
 * _13-10-2021_ - [Lesson 06 - Higher-order functions - Chapter 5](#aula-06)
-* _17-10-2021_ - [Lesson 07 - Tests and Modules - Chapter 8 and 10](#aula-07)
-* _17-10-2021_ - [Lesson 08 - Secret life of Objects - Chapter 6](#aula-08)
+* _18-10-2021_ - [Lesson 07 - Tests and Modules - Chapter 8 and 10](#aula-07)
+* _18-10-2021_ - [Lesson 08 - Secret life of Objects - Chapter 6](#aula-08)
+* _20-10-2021_ - [Lesson 09 - Asynchronous Programming - Chapter 11](#aula-09)
+
 
 **Reference Book**: 
 * [Eloquent JavaScript (Marijn Haverbeke)](https://eloquentjavascript.net/)
@@ -171,3 +173,20 @@ produces `[5, 4, 3, 2]`.
 ***
 * SLIDES: [pi-week03.pdf](slides/pi-week03.pdf)
 
+## <a name="aula-09">Lesson 09 - Asynchronous Programming - Chapter 11</a>
+
+* Distinção entre modelo de chamada **síncrono** versus **assíncrono**. Exemplos.
+* Exemplificação em **Node Js** de uma sequência de pedidos Http de forma Síncrona versus Assíncrona através dos módulos `sync-request` vs `node-fetch`.
+* _https://en.wikipedia.org/wiki/Futures_and_promises_
+* _Promise_ - Container for an asynchronous result: _successful_ or _failure_.
+* Asynchronous alternatives examples:
+   1. _callback_ `(err, data) => {...}` -- `err` and `data` are 2 possible results.
+   2. `EventEmitters` `.on('error’, callback)` e `.on('data’, callback)`.
+   3. _Promise_  - e.g. Java `CompletableFuture`, .Net `Task`, Js `Promise`, etc
+   4. `async`/`await` -- in most environments e.g. Dotnet, Python, Js, etc. except Java.
+   5. suspend functions, e.g. Kotlin
+* Js `Promise`:
+  * 3 possible states: _Pending_, _Fulfilled_ (success) or _Rejected_ (error) 
+  * chaining a callback: `….then(callback)` or `….catch(callback)`
+  * `then()` and `catch()` return new `Promise` objects
+* Chaining `Promises` through `then()` that behaves like `flatMap()`
