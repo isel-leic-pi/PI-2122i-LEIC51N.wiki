@@ -8,6 +8,8 @@
 * _18-10-2021_ - [Lesson 07 - Tests and Modules - Chapter 8 and 10](#aula-07)
 * _18-10-2021_ - [Lesson 08 - Secret life of Objects - Chapter 6](#aula-08)
 * _20-10-2021_ - [Lesson 09 - Asynchronous Programming - Chapter 11](#aula-09)
+* _25-10-2021_ - [Lesson 10 - Asynchronous Programming - Chapter 11](#aula-10)
+* _25-10-2021_ - [Lesson 11 - Asynchronous Programming - Chapter 11](#aula-11)
 
 
 **Reference Book**: 
@@ -167,26 +169,57 @@ produces `[5, 4, 3, 2]`.
 * `{}` - instance with a prototype of `Object`
 * `Object.create(studentPrototype)` - instance with given prototype
 * Prototype shared across instances with that prototype.
-* Constructor
-* Accessing prototype from constructor function.
-* e.g. adding a method to Array prototype.
+* Constructor -- called with `new` and implicitly returns `this` (newbie object)
+* Accessing `prototype` from constructor function.
+* Adding a method to `Array` prototype. E.g.
+```js
+Array.prototype.flatten = function() {return this.reduce((p, c) => p.concat(c),[])}
+```
 ***
 * SLIDES: [pi-week03.pdf](slides/pi-week03.pdf)
 
 ## <a name="aula-09">Lesson 09 - Asynchronous Programming - Chapter 11</a>
 
-* Distinção entre modelo de chamada **síncrono** versus **assíncrono**. Exemplos.
-* Exemplificação em **Node Js** de uma sequência de pedidos Http de forma Síncrona versus Assíncrona através dos módulos `sync-request` vs `node-fetch`.
-* _https://en.wikipedia.org/wiki/Futures_and_promises_
-* _Promise_ - Container for an asynchronous result: _successful_ or _failure_.
+* Node.js:  Google's **V8 JavaScript engine** + **event loop** + **low-level I/O API**;
+* _Felix Geisendörfer_: “everything runs in parallel except your code.”
+* Example blocking the event loop.
+***
+* Distinguishing between **synchronous** versus **Asynchronous** calls.
 * Asynchronous alternatives examples:
    1. _callback_ `(err, data) => {...}` -- `err` and `data` are 2 possible results.
    2. `EventEmitters` `.on('error’, callback)` e `.on('data’, callback)`.
    3. _Promise_  - e.g. Java `CompletableFuture`, .Net `Task`, Js `Promise`, etc
    4. `async`/`await` -- in most environments e.g. Dotnet, Python, Js, etc. except Java.
    5. suspend functions, e.g. Kotlin
+* _Promise_ - Container for an asynchronous result: _successful_ or _failure_.
+* _https://en.wikipedia.org/wiki/Futures_and_promises_
+* Comparing multiple HTTP request through **synchronous** versus **Asynchronous** calls, with modules `sync-request` vs `node-fetch`.
 * Js `Promise`:
   * 3 possible states: _Pending_, _Fulfilled_ (success) or _Rejected_ (error) 
   * chaining a callback: `….then(callback)` or `….catch(callback)`
   * `then()` and `catch()` return new `Promise` objects
 * Chaining `Promises` through `then()` that behaves like `flatMap()`
+***
+* SLIDES: [pi-week04-async.pdf](slides/pi-week04-async.pdf)
+
+## <a name="aula-10">Lesson 10 - Asynchronous Programming - Chapter 11</a>
+
+* Example: Accessing Last.fm Web API (e.g. RESTFull API)
+* RESTFull API: HTTP based + Resources by URI
+* HTTP URL conforms to the syntax of URI with five components:
+  * `scheme`://[`authority`]`path`[?`query`] [#`fragment`]
+* Resources representation in JSON
+* `JSON.parse()` and `JSON.stringify()`
+* Implementing `getTopTracks(artist)` and `getTopArtists(country)`
+* Exercise: function `tracksOfTopArtist(country)` that returns the tracks for
+the first artist in the top artists of the given `country`.
+***
+* SLIDES: [pi-week04-async.pdf](slides/pi-week04-async.pdf)
+
+## <a name="aula-11">Lesson 11 - Asynchronous Programming - Chapter 11</a>
+
+* Using `fs` promises based API
+* Example: implementing a utility `copy` operation
+* Dealing with errors
+***
+* [Homework 8](homework#homework-08)
