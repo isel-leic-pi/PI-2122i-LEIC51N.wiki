@@ -236,3 +236,5 @@ that resolves to an array of the results of the input promises.
 * `async` / `await` -- "_allows you to write pseudo-synchronous code to describe asynchronous computation._":
   * Forgetting `try/catch` may lead to _Unresolved Promises Warning_!
   * Chaining consecutive `await` calls may lead to a _sequential_ execution!
+***
+* SLIDES: [pi-week04-async.pdf](slides/pi-week04-async.pdf)
