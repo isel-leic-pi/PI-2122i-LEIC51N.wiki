@@ -258,7 +258,7 @@ HTTP server in Node.js with standard `http` module
 * `res.write(chunk)` -  sends a chunk of the response body.
 * `res.end([data])` - signals that response headers and body have been sent
 ***
-* Playing both _server_ and _client_ roles, e.g.:
-  `<--- html ---` _drum-web-app_ `<--- json ---`  _vinyl-web-api_ `<--- json ---` _last.fm_
+Playing both _server_ and _client_ roles, e.g.:
+* `<--- html ---` _drum-web-app_ `<--- json ---`  _vinyl-web-api_ `<--- json ---` _last.fm_
 ***
 * SLIDES: [pi-week06-HTTP.pdf](slides/pi-week06-HTTP.pdf)
