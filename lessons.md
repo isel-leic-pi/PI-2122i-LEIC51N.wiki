@@ -11,7 +11,7 @@
 * _25-10-2021_ - [Lesson 10 - Asynchronous Programming - Chapter 11](#aula-10)
 * _25-10-2021_ - [Lesson 11 - Asynchronous Programming - Chapter 11](#aula-11)
 * _27-10-2021_ - [Lesson 12 - Asynchronous Programming - Chapter 11](#aula-12)
-* _04-11-2021_ - [Lesson 13 - HTTP - MDN Basics of HTTP](#aula-13)
+* _03-11-2021_ - [Lesson 13 - HTTP - MDN Basics of HTTP](#aula-13)
 
 
 **Reference Book**: 
