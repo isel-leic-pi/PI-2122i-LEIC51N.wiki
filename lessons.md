@@ -14,6 +14,8 @@
 * _03-11-2021_ - [Lesson 13 - HTTP - MDN Basics of HTTP](#aula-13)
 * _08-11-2021_ - [Lesson 14 - Introducing Express (a Web Framework)](#aula-14)
 * _08-11-2021_ - Lesson 15 - Checkpoint of Assignment 1
+* _08-11-2021_ - Lesson 16 - Basics of Express](#aula-16)
+
 
 **Reference Book**: 
 * [Eloquent JavaScript (Marijn Haverbeke)](https://eloquentjavascript.net/)
@@ -279,3 +281,23 @@ Playing both _server_ and _client_ roles, e.g.:
 * [Serving static files](https://developer.mozilla.org/en-US/docs/Learn/Server-side/Express_Nodejs/Introduction#serving_static_files)
 * [Handling Errors](https://developer.mozilla.org/en-US/docs/Learn/Server-side/Express_Nodejs/Introduction#handling_errors)
 
+## <a name="aula-16">Lesson 16 - Basics of Express</a>
+
+* _Routing_ : `app.METHOD(PATH, HANDLER)`
+  * `app` is an instance of express.
+   * `METHOD` is an HTTP request method, in lowercase.
+   * `PATH` is a path on the server.
+   * `HANDLER` is the function executed when the route is matched.
+* `HANDLER` - handling _middleware_ function - `function(req, resp, next)`
+* `app.use(PATH, HANDLER)` - for any method.
+* `app.use(HANDLER)      ` - for any method and any path.
+* _route parameters_ - `/path/:param1/`
+* `req.params` - route parameters specified in path
+* `req.query` - query string parameters
+* `resp.send()` -- includes call to `end()` and `content-type` as HTML
+* `resp.json()` -- serializes (`JSON.stringify`) to  JSON and `content-type` as JSON.
+* Error Handler -- added at the end of the pipeline by default.
+* Error Handler custom - `function(err, req, resp, next)`
+***
+* Composing _pipelines_ through [express.Router](https://expressjs.com/en/api.html#router): 
+   * _A router object is an isolated instance of middleware and routes. You can think of it as a “mini-application,” capable only of performing middleware and routing functions. Every Express application has a built-in app router._
