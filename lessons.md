@@ -309,10 +309,12 @@ Playing both _server_ and _client_ roles, e.g.:
   * `getTask(username, id): Promise<Task>`
   * `deleteTask(username, id): Promise<undefined>`
   * `insertTask(username, due, title, description): Promise<Task>` -- Allow repetitions with distinct `id`s.
-  * `updateTask(username, due, title, description): Promise<Task>`
+  * `updateTask(username, id, due, title, description): Promise<Task>`
 * Implementing `tasks-web-api.js` routes:
   * `get /users/:username/tasks` - Response body with a JSON array containing all Task objects for that `username`
   * `get /users/:username/tasks/:taskId` - Response body with a JSON object for that task with `taskId`
   * `delete /users/:username/tasks/:taskId` - Removes the task with `taskId` from user `username`
   * `post /users/:username/tasks` - Response body with a JSON object for newly created task
   * `update /users/:username/tasks/:taskId` - Updates the task properties
+  ***
+  * [Homework 9](homework#homework-09)
