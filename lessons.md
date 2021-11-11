@@ -288,10 +288,10 @@ Playing both _server_ and _client_ roles, e.g.:
    * `METHOD` is an HTTP request method, in lowercase.
    * `PATH` is a path on the server.
    * `HANDLER` is the function executed when the route is matched.
-* `HANDLER` - handling _middleware_ function - `function(req, resp, next)`
+* `HANDLER` - [Route handlers](https://expressjs.com/en/guide/routing.html#route-handlers) - `function(req, resp, next)`
 * `app.use(PATH, HANDLER)` - for any method.
 * `app.use(HANDLER)      ` - for any method and any path.
-* _route parameters_ - `/path/:param1/`
+* [route parameters](https://expressjs.com/en/guide/routing.html#route-parameters) - `/path/:param1/`
 * `req.params` - route parameters specified in path
 * `req.query` - query string parameters
 * `resp.send()` -- includes call to `end()` and `content-type` as HTML
@@ -299,5 +299,20 @@ Playing both _server_ and _client_ roles, e.g.:
 * Error Handler -- added at the end of the pipeline by default.
 * Error Handler custom - `function(err, req, resp, next)`
 ***
-* Composing _pipelines_ through [express.Router](https://expressjs.com/en/api.html#router): 
-   * _A router object is an isolated instance of middleware and routes. You can think of it as a “mini-application,” capable only of performing middleware and routing functions. Every Express application has a built-in app router._
+* Composing _pipelines_ through [express.Router](https://expressjs.com/en/guide/routing.html#express-router): 
+   * _A Router instance is a complete middleware and routing system; for this reason, it is often referred to as a “mini-app”._
+***
+* Implementing `tasks-web-api.js` on top of `tasks-db.js`, which provides a promises-based API.
+* `tasks-db.js`:
+  * `Task` object with properties: `username`, `id`, `title`, `dueDate`, `description`
+  * `getAll(username): Promise<Array<Task>>`
+  * `getTask(username, id): Promise<Task>`
+  * `deleteTask(username, id): Promise<undefined>`
+  * `insertTask(username, due, title, description): Promise<Task>` -- Allow repetitions with distinct `id`s.
+  * `updateTask(username, due, title, description): Promise<Task>`
+* Implementing `tasks-web-api.js` routes:
+  * `get /users/:username/tasks` - Response body with a JSON array containing all Task objects for that `username`
+  * `get /users/:username/tasks/:taskId` - Response body with a JSON object for that task with `taskId`
+  * `delete /users/:username/tasks/:taskId` - Removes the task with `taskId` from user `username`
+  * `post /users/:username/tasks` - Response body with a JSON object for newly created task
+  * `update /users/:username/tasks/:taskId` - Updates the task properties
