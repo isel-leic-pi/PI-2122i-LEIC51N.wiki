@@ -324,10 +324,6 @@ Playing both _server_ and _client_ roles, e.g.:
 
 * Homework 9 - Implement `updateTask` in `tasks-db`
 ***
-* Error Handler -- added at the end of the pipeline by default.
-* Error Handler custom - `function(err, req, resp, next)`
-* `next(err)` -- pass errors to Express.
-***
 * _Integration tests_ -- testing functionality by groups of modules
 * `supertest`:
 ```js
@@ -351,7 +347,16 @@ test('Get all tasks for username gamboa', () => {
 })
 ```
 
-## <a name="aula-18">Lesson 18 - OpenAPI</a>
+## <a name="aula-18">Lesson 18 - Error Handler</a>
+
+* Error Handler -- added at the end of the pipeline by default.
+* Error Handler custom - `function(err, req, resp, next)`
+* `next(err)` -- pass errors to Express.
+* Assert HTTP error responses in integration tests.
+***
+* Route for PUT `/users/:username/tasks/:taskId` and integration test.
+
+## <a name="aula-19">Lesson 19 - OpenAPI</a>
 
 * [OpenAPI standard](https://oai.github.io/Documentation/specification-structure.html)
 * Swagger UI tool to visualize and interact with the API’s resources. 
