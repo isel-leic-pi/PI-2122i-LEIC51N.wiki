@@ -356,6 +356,8 @@ test('Get all tasks for username gamboa', () => {
 * Assert HTTP error responses in integration tests.
 ***
 * Route for PUT `/users/:username/tasks/:taskId` and integration test.
+* `router.put('/users/:username/tasks/:taskId', (req, res, next) => {...`
+* `app.use(express.json())` - to parse HTTP request body and fullfil `req.body`
 
 ## <a name="aula-19">Lesson 19 - OpenAPI</a>
 
@@ -378,5 +380,3 @@ jestOpenAPI(process.cwd() +  '/openapi.yaml')
     expect(resp).toSatisfyApiSpec()
     expect(resp.body).toSatisfySchemaInApiSpec('task')
 ```
-* `router.put('/users/:username/tasks/:taskId', (req, res, next) => {...`
-* `app.use(express.json())` - to parse HTTP request body and fullfil `req.body`
