@@ -16,7 +16,8 @@
 * _08-11-2021_ - Lesson 15 - Checkpoint of Assignment 1
 * _10-11-2021_ - [Lesson 16 - Basics of Express](#aula-16)
 * _15-11-2021_ - [Lesson 17 - Integration tests](#aula-17)
-* _15-11-2021_ - [Lesson 18 - OpenAPI](#aula-18)
+* _15-11-2021_ - [Lesson 18 - Express Error Handler](#aula-18)
+* _17-11-2021_ - [Lesson 19 - OpenAPI and Swagger](#aula-18)
 
 **Reference Book**: 
 * [Eloquent JavaScript (Marijn Haverbeke)](https://eloquentjavascript.net/)
