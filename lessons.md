@@ -18,6 +18,8 @@
 * _15-11-2021_ - [Lesson 17 - Integration tests](#aula-17)
 * _15-11-2021_ - [Lesson 18 - Express Error Handler](#aula-18)
 * _17-11-2021_ - [Lesson 19 - OpenAPI and Swagger](#aula-18)
+* _23-11-2021_ - Lesson 20 - Assignment 2 - Laboratory and app.swaggerhub.com
+* _23-11-2021_ - Lesson 21 - Assignment 2 - Laboratory and app.swaggerhub.com
 
 **Reference Book**: 
 * [Eloquent JavaScript (Marijn Haverbeke)](https://eloquentjavascript.net/)
