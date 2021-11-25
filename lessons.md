@@ -20,7 +20,7 @@
 * _17-11-2021_ - [Lesson 19 - OpenAPI and Swagger](#aula-18)
 * _21-11-2021_ - Lesson 20 - Assignment 2 - Laboratory and app.swaggerhub.com
 * _21-11-2021_ - Lesson 21 - Assignment 2 - Laboratory and app.swaggerhub.com
-* _24-11-2021_ - [Lesson 22 - Web Api and in--memory repository](aula22)
+* _24-11-2021_ - [Lesson 22 - Web Api and in--memory repository](#aula-22)
 
 **Reference Book**: 
 * [Eloquent JavaScript (Marijn Haverbeke)](https://eloquentjavascript.net/)
@@ -392,9 +392,9 @@ jestOpenAPI(process.cwd() +  '/openapi.yaml')
 * Example: BD SQL `-->` JDBC `-->` Model + Services `-->` HTML + CSS + Css `-->` &#127760;
 * Example:
 ```
-Last.fm API     ---> fetch    ---> lastfm \
+Last.fm API     ---> fetch ---> lastfm  \
                                            ---> service ---> web-api
-tasks.json File ---> tasks-db ---> users  /
+tasks.json File ---> fs    ---> tasks-db/
 ```
 * Replacing `tasks-db` by `tasks-in-mem` (_in memory_)
 * Using `Promise.resolve(...)` and `Promise.reject(...)` to comply with a Promises-based API.
