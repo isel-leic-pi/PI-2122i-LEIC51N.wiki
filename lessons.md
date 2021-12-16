@@ -28,6 +28,7 @@
 * _13-12-2021_ - [Lesson 28 - Template engine](#aula-28)
 * _13-12-2021_ - [Lesson 29 - Web Forms](#aula-29)
 * _13-12-2021_ - [Lesson 30 - Commanding-Databases-via HTTP](#aula-30)
+* _15-12-2021_ - [Lesson 31 -  Tasks Module with ElasticSearch](#aula-31)
 
 
 **Reference Book**: 
