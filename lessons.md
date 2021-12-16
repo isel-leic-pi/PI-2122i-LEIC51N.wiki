@@ -504,3 +504,53 @@ computations to produce a _view_
 ```
 curl -X POST --data "@task-data.json" -H "Content-Type: application/json" http://localhost:9200/tasks/_doc
 ```
+
+## <a name="aula-31">Lesson 31 -  Tasks Module with ElasticSearch</a>
+
+* Migrate in-memory data model to ElasticSearchElastic
+<table>
+<tr>
+<th>In memory</th>
+<th>In ElasticSearch</th>
+</tr>
+<tr>
+<td>
+
+```js
+{
+  'muadib': [
+    { id: 'sad57y', title: 'swim', dueDate: '...', ...},
+    { id: '21hj3k', title: 'study', dueDate: '...', ...},
+    ...
+  ],
+  'feyd': [
+    { id: 'kmo42l', title: 'fight', dueDate: '...', ...},
+    ...
+  ],
+}
+```
+
+</td>
+<td>
+
+```js
+{
+  _id: 'uV2nwn0BaIv9r1KSpjHl',
+  _source: { username: 'muadib', title: 'swim', dueDate: '...', ...},
+}
+{
+  _id: 'ul2nwn0BaIv9r1KSqzEr',
+  _source: {  username: 'muadib', title: 'study', dueDate: '...', ...},
+}
+{
+  _id: 'u12nwn0BaIv9r1KSrjGK',
+  _source: {  username: 'feyd', title: 'fight', dueDate: '...', ...},
+}
+...
+```
+
+</td>
+</tr>
+</table>
+
+* [ElasticSearch support to control when changes are visible to search](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-refresh.html)
