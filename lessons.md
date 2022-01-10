@@ -591,3 +591,33 @@ interface EventTarget : Node{
   * Event handler property as a placeholder, to which a single event handler can be assigned.
 ***
 * SLIDES: [pi-week09-webapi-router-and-webapp.pdf](slides/pi-week09-webapi-router-and-webapp.pdf)
+
+## <a name="aula-35">Lesson 35 - Frontend Js, DOM and fetch()</a>
+
+Tasky  Web App:
+* Implement server routes to handle:
+  * delete on `/api/users/:username/tasks/:taskId`
+  * put on `/api/users/:username`
+* Using `document.location.href`
+* Using `fetch('api/...', {method: 'DELETE', ...})` or `PUT` to former routes.
+* **NOTICE** the browser does not refresh (nor redirect) on response status 300 for a request via `fetch()`.
+* [HTML data attributes](https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes) for extensibility and data that should be associated with elements.
+***
+* SLIDES: [pi-week09-webapi-router-and-webapp.pdf](slides/pi-week09-webapi-router-and-webapp.pdf)
+
+
+## <a name="aula-36">Lesson 36 - Cookies and Session</a>
+
+* **Authentications** includes:
+     * 1x Credentials `--->` User `--->` User Id (on session state)
+     * Further requests: User ID `---->` User (on Web App)
+***
+* **Cookies** keep stateful information across different HTTP requests.
+* Request header `Cookie` and response header `Set-Cookie`
+* **Cookies** attributes: `expires`, `domain` e `path`.
+* Module `cookie-parser`.
+* Use cases:
+   * Read: `req.cookies`
+   * Write: `resp.cookie(key, value)`
+* Setup Middleware for session state: `app.use(expressSession({...}))`
+* `req.session` - read write properties kept in session state
