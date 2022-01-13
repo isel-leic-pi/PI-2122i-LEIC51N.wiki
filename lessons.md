@@ -32,6 +32,9 @@
 * _03-01-2022_ - Lesson 32 - Assignment 3 - Laboratory
 * _03-01-2022_ - Lesson 33 - Assignment 3 - Laboratory
 * _05-01-2022_ - [Lesson 34 - Frontend Js and DOM](#aula-34)
+* _10-01-2022_ - [Lesson 35 - Frontend Js, DOM and fetch()](#aula-35)
+* _10-01-2022_ - [Lesson 36 - Cookies and Session](#aula-36)
+* _12-01-2022_ - [Lesson 37 - Authentication and `passport`](#aula-37)
 
 **Reference Book**: 
 * [Eloquent JavaScript (Marijn Haverbeke)](https://eloquentjavascript.net/)
@@ -621,3 +624,30 @@ Tasky  Web App:
    * Write: `resp.cookie(key, value)`
 * Setup Middleware for session state: `app.use(expressSession({...}))`
 * `req.session` - read write properties kept in session state
+***
+* SLIDES: [pi-week10-cookies-session-authentication.pdf](slides/pi-week10-cookies-session-authentication.pdf)
+
+## <a name="aula-37">Lesson 37 - Authentication and `passport`</a>
+
+* **Authentications** includes:
+     * 1x Credentials `--->` User `--->` _user Id_ (on session state)
+     * Further requests: _user ID_ `---->` User (on Web App)
+* `passport` includes:
+   1. `passport.session()` - _middleware_ to:  
+      * **session** `--->` _user Id_ `---- deserialize --->` User `---->` `req.user`.
+   2. `passport.initialize()` - _middleware_ that setup `req` with methods: 
+      * `req.login(user, cb)`: User `--->` `req.user` `--->` _user Id_ `--->` **session**
+      * `req.logout()`: deletes `req.user` and deletes _user Id_ from **session**.
+      * `req.isAuthenticated()`: `true` or `false` as a result of `req.login()` or `req.logout()`.
+* `req.login(user, callback)`:
+   * Uses  **`passport.serialize`** function: User `--->` _user Id_
+   * Error if it fails to create a new session for the user.
+* `passport.session()`:
+   * Uses **`passport.deserialize`** function: _user Id_ `--->` User
+***
+* Middleware
+* Manage routes access based on authentication through `req.user`
+* Implement signup on _tasky_ web app
+* Flash messages on redirect: save on session, then read and delete it.
+***
+* SLIDES: [pi-week10-cookies-session-authentication.pdf](slides/pi-week10-cookies-session-authentication.pdf)
