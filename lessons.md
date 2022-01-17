@@ -35,6 +35,9 @@
 * _10-01-2022_ - [Lesson 35 - Frontend Js, DOM and fetch()](#aula-35)
 * _10-01-2022_ - [Lesson 36 - Cookies and Session](#aula-36)
 * _12-01-2022_ - [Lesson 37 - Authentication and `passport`](#aula-37)
+* _17-01-2022_ - [Lesson 38 - Authentication and `passport`: login/logout](#aula-38)
+* _17-01-2022_ - Lesson 39 - Assignment 4 - Laboratory
+* _19-01-2022_ - Lesson 40 - Assignment 4 - Laboratory
 
 **Reference Book**: 
 * [Eloquent JavaScript (Marijn Haverbeke)](https://eloquentjavascript.net/)
@@ -651,3 +654,17 @@ Tasky  Web App:
 * Flash messages on redirect: save on session, then read and delete it.
 ***
 * SLIDES: [pi-week10-cookies-session-authentication.pdf](slides/pi-week10-cookies-session-authentication.pdf)
+
+## <a name="aula-38">Lesson 38 - Authentication and `passport`: login/logout</a>
+
+* Implement login and logout on _tasky_ web app
+* `res.locals` - contains local variables available only to the view(s).
+  * Useful for _state_ used by `layout.hbs`
+  * e.g. `res.locals.alert = req.session.alert`
+```hbs
+{{#if alert}}<div class="alert><strong>{{alert.title}}</strong>{{alert.message}}...
+```
+  * e.g. `res.locals.user = req.user`
+```hbs
+{{#if user}}<h1 class="display-6">{{user.username}}...
+```
